@@ -66,3 +66,65 @@ db.places.find(
    }
 )
 ```
+### Insert a document with geographical coordinates ###
+The following examples present how to insert one document with geographical coordinates.
+
+A document containing a Point:
+```
+db.collection.insertOne(
+   {
+     "type": "Feature",
+     "properties": {
+          "name": "Island"
+           },
+     "geometry": {
+          "type": "Point",
+          "coordinates": [30.315, 59.95]
+     }
+   }
+)
+```
+A document containing a LineString:
+```
+db.collection.insertOne(
+   {
+      "type": "Feature",
+      "properties": {
+		"name": "My way"
+	},
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [30.322,59.938],
+          [30.327,59.770],
+          [30.138,59.578]
+        ]
+      }
+    }
+)
+```
+A document containing a Polygon
+```
+db.collection.insertOne(
+   {
+      "type": "Feature",
+      "properties": {
+		"name": "Park"	
+},
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [30.148,60.035],
+            [30.143,60.018],
+            [30.167,60.007],
+            [30.184,60.006],
+            [30.197,60.015],
+            [30.183,60.033],
+            [30.148,60.035]
+          ]
+        ]
+      }
+    }
+)
+```
